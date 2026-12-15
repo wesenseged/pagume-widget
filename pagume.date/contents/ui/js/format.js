@@ -102,6 +102,36 @@ const months = [
     "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጕሜን"
 ]
 
+// Convert a positive integer to Ethiopic numerals.
+function toGeEzNumber(number) {
+    if (number === 0)
+        return "0"
+
+    const units = ["", "፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱"]
+    const tens = ["", "፲", "፳", "፴", "፵", "፶", "፷", "፸", "፹", "፺"]
+
+    if (number < 10)
+        return units[number]
+    if (number < 100)
+        return tens[Math.floor(number / 10)] + units[number % 10]
+
+    return String(number)
+}
+
+// Ethiopia uses East Africa Time (UTC+03:00) year-round.
+function toEthiopianTime(date) {
+    const minutes = date.getUTCHours() * 60 + date.getUTCMinutes() + 180
+    const dayMinutes = 24 * 60
+    const normalizedMinutes = ((minutes % dayMinutes) + dayMinutes) % dayMinutes
+    const hours = Math.floor(normalizedMinutes / 60)
+
+    return {
+        hours: hours % 12 || 12,
+        minutes: normalizedMinutes % 60,
+        period: hours < 12 ? "ጠዋት" : "ከሰዓት"
+    }
+}
+
 // Ethiopian weekdays (start from Monday)
 const weekdays = [
     "ሰኞ", "ማክሰኞ", "ረቡዕ", "ኀሙስ",
