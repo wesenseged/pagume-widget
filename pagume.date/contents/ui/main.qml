@@ -90,8 +90,7 @@ PlasmoidItem {
                     maskSource: dayAndMonth
                     invert: true
                 }
-                anchors.right: parent.right
-                anchors.rightMargin: (parent.width - width) / 2
+                anchors.horizontalCenter: parent.horizontalCenter
                 Text {
                     id: dayAndMonth
                     property string date: (root.currentEthMonth >= 1 && root.currentEthMonth <= EthCal.months.length) ? EthCal.months[root.currentEthMonth - 1] : ""
@@ -109,9 +108,9 @@ PlasmoidItem {
 
             Text {
                 id: timeText
-                anchors.top: backgroundDayAndMonth.bottom
-                anchors.topMargin: 4
+                y: backgroundDayAndMonth.y + backgroundDayAndMonth.height + 4
                 width: parent.width
+                height: parent.height - y
                 color: root.colorDate
                 text: `${root.amharicNumber ? EthCal.toGeEzNumber(root.ethiopianTime.hours) : root.ethiopianTime.hours}:${root.amharicNumber ? EthCal.toGeEzNumber(root.ethiopianTime.minutes) : String(root.ethiopianTime.minutes).padStart(2, "0")} ${root.ethiopianTime.period}`
                 font.family: root.fonts[root.font]
