@@ -58,6 +58,8 @@ PlasmoidItem {
     property int currentEthDay: ethToday.day
     property int currentEthMonth: ethToday.month
     property string weekdayName: Qt.formatDate(root.today, "ddd")
+    property date currentTime: new Date()
+    property var ethiopianTime: EthCal.toEthiopianTime(root.currentTime)
 
     Column {
         width: parent.width
@@ -66,7 +68,7 @@ PlasmoidItem {
         Text {
             id: dayText
             width: parent.width
-            height: parent.height * .7
+            height: parent.height * .62
             color: root.colorDay
             text: root.weekdays[root.weekdayName]
             font.family: root.fonts[root.font]
@@ -77,7 +79,7 @@ PlasmoidItem {
 
         Item {
             width: parent.width
-            height: parent.height * .3
+            height: parent.height * .38
             Rectangle {
                 id: backgroundDayAndMonth
                 color: root.colorDate
@@ -104,7 +106,28 @@ PlasmoidItem {
                     verticalAlignment: Text.AlignVCenter
                 }
             }
+
+            Text {
+                id: timeText
+                anchors.top: backgroundDayAndMonth.bottom
+                anchors.topMargin: 4
+                width: parent.width
+                color: root.colorDate
+                text: `${root.amharicNumber ? EthCal.toGeEzNumber(root.ethiopianTime.hours) : root.ethiopianTime.hours}:${root.amharicNumber ? EthCal.toGeEzNumber(root.ethiopianTime.minutes) : String(root.ethiopianTime.minutes).padStart(2, "0")} ${root.ethiopianTime.period}`
+                font.family: root.fonts[root.font]
+                font.pixelSize: root.height * 0.13
+                font.bold: true
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
         }
+    }
+    Timer {
+        id: timeTimer
+        interval: 1000
+        running: true
+        repeat: true
+        onTriggered: root.currentTime = new Date()
     }
     Timer {
         id: midnightTimer
